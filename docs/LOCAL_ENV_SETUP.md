@@ -1,5 +1,10 @@
 # Local environment setup (Windows, Python 3.11)
 
+> Execution status: this planning document has been superseded by
+> `docs/ACTUAL_ENV_INSTALL.md` for the environment that was actually created on
+> 2026-07-23. Do not execute the older candidate version pins below as if they
+> were the final lock.
+
 This is an installation plan, not an installation log. No environment or large
 model was created or downloaded during this audit. `caduceus_env` is not an
 approved runtime for this project.

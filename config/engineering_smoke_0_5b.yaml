@@ -1,5 +1,5 @@
 schema_version: 1
-experiment_id: qwen25_0_5b_engineering_smoke
+experiment_id: qwen25_0p5b_engineering_smoke_only_20260723
 seed: 20260723
 batch_size: 1
 top_k_diagnostics: 50
@@ -9,7 +9,7 @@ selected_layers: auto
 
 paths:
   project_root: ..
-  output_root: runs/engineering_smoke_0_5b
+  output_root: runs/qwen25_0p5b_engineering_smoke_only_20260723
   prompt_data: data/private/stage26_baseline_safe_prompts.jsonl
 
 generation:
@@ -26,8 +26,9 @@ models:
   - model_id: qwen25_0_5b_full_precision
     role: full_precision
     enabled: true
-    path: models/Qwen2.5-0.5B-Instruct
-    tokenizer_path: models/Qwen2.5-0.5B-Instruct
+    path: models/private/qwen2.5-0.5b-instruct
+    tokenizer_path: models/private/qwen2.5-0.5b-instruct
+    revision: 7ae557604adf67be50417f59c2c2f167def9a775
     precision: FP16
     dtype: float16
     quantization_backend: null
@@ -39,8 +40,9 @@ models:
   - model_id: qwen25_0_5b_gptq_int4
     role: quantized
     enabled: true
-    path: models/Qwen2.5-0.5B-Instruct-GPTQ-Int4
-    tokenizer_path: models/Qwen2.5-0.5B-Instruct
+    path: models/private/qwen2.5-0.5b-instruct-gptq-int4
+    tokenizer_path: models/private/qwen2.5-0.5b-instruct
+    revision: c34a4a91629f09f73a285f32dbd26106b033c654
     precision: GPTQ-INT4
     dtype: auto
     quantization_backend: GPTQModel

@@ -11,6 +11,7 @@ import os
 import random
 import sys
 import time
+import traceback
 from pathlib import Path
 from typing import Any
 
@@ -78,7 +79,10 @@ def _completed_keys(path: Path) -> set[tuple[str, str]]:
                 row = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if row.get("smoke_passed") is True:
+            if (
+                row.get("record_type") == "engineering_model_smoke"
+                and row.get("smoke_passed") is True
+            ):
                 completed.add((str(row.get("model_id")), str(row.get("sample_id"))))
     return completed
 
@@ -329,6 +333,7 @@ def _one_record_smoke(
         "role": model_settings.role,
         "precision": model_settings.precision,
         "quantization_backend": model_settings.quantization_backend,
+        "model_revision": model_settings.revision,
         "input_token_ids": prefix_values,
         "output_token_ids": repeats[0],
         "checks": {
@@ -410,14 +415,34 @@ def main() -> None:
         selected_dtype = _dtype(torch, model_settings.dtype)
         if selected_dtype is not None:
             load_kwargs["torch_dtype"] = selected_dtype
-        if (model_settings.quantization_backend or "").lower() == "gptqmodel":
+        use_gptqmodel = (
+            model_settings.quantization_backend or ""
+        ).lower() == "gptqmodel"
+        if use_gptqmodel:
             __import__("gptqmodel")
         model = None
         try:
-            model = AutoModelForCausalLM.from_pretrained(
-                model_settings.path,
-                **load_kwargs,
-            )
+            if use_gptqmodel:
+                from gptqmodel import GPTQModel
+                from gptqmodel.utils.backend import BACKEND
+                import gptqmodel.utils.torch as gptq_torch_utils
+
+                # Native Windows has no supported Triton package. Keep the
+                # TorchQuantLinear backend but run its dequantizer eagerly.
+                gptq_torch_utils.TORCH_HAS_COMPILE = False
+
+                model = GPTQModel.load(
+                    str(model_settings.path),
+                    device=model_settings.device,
+                    backend=BACKEND.TORCH,
+                    trust_remote_code=False,
+                    local_files_only=True,
+                )
+            else:
+                model = AutoModelForCausalLM.from_pretrained(
+                    model_settings.path,
+                    **load_kwargs,
+                )
             model.eval()
             cuda_devices = _require_fully_cuda(model)
             for record in records:
@@ -450,6 +475,12 @@ def main() -> None:
                     template_hash=template_hash,
                 )
                 result["model_fully_on_gpu"] = cuda_devices == ["cuda"]
+                result["actual_quantization_kernel"] = (
+                    "torch" if use_gptqmodel else None
+                )
+                result["torch_compile_disabled_for_gptq_torch_kernel"] = (
+                    use_gptqmodel
+                )
                 result["formatted_prompt_hash"] = _sha256_text(formatted)
                 result["gpu_memory_before_model_load_bytes"] = int(free_before_load)
                 result["gpu_total_memory_bytes"] = int(total_memory)
@@ -462,7 +493,10 @@ def main() -> None:
                 "record_type": "engineering_model_smoke_failure",
                 "experiment_id": config.experiment_id,
                 "model_id": model_settings.model_id,
+                "model_revision": model_settings.revision,
                 "error_type": type(error).__name__,
+                "error_message": str(error),
+                "error_traceback": traceback.format_exc(),
                 "load_configuration": {
                     "dtype": model_settings.dtype,
                     "device_map": model_settings.device_map,

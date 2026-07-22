@@ -4,6 +4,10 @@ No weight was downloaded in preparing this plan. The current Hugging Face cache
 contains only metadata for `Qwen/Qwen2.5-0.5B-Instruct`; its two weight blobs end
 in `.incomplete` and are therefore rejected as model assets.
 
+Execution update (2026-07-23): the two approved 0.5B snapshots below were
+downloaded to `models/private/`, independently validated, and contain no
+`.incomplete` files. The older incomplete global-cache blobs were not used.
+
 ## Admission rules shared by all models
 
 - Download to an explicit local directory under `models/`, never into Git.
@@ -28,15 +32,15 @@ in `.incomplete` and are therefore rejected as model assets.
 
 | Role | Exact model/checkpoint | Repository size | Target path | Load backend |
 |---|---|---:|---|---|
-| Full precision | `Qwen/Qwen2.5-0.5B-Instruct` | about 1.00 GB (988 MB weights) | `models/Qwen2.5-0.5B-Instruct` | Transformers + PyTorch FP16 |
-| Strictly matched public quantization | `Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int4` | about 471 MB (459 MB weights) | `models/Qwen2.5-0.5B-Instruct-GPTQ-Int4` | GPTQModel compatibility-gated; Windows Torch kernel first |
+| Full precision | `Qwen/Qwen2.5-0.5B-Instruct` @ `7ae557604adf67be50417f59c2c2f167def9a775` | about 1.00 GB (988 MB weights) | `models/private/qwen2.5-0.5b-instruct` | Transformers + PyTorch FP16 |
+| Strictly matched public quantization | `Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int4` @ `c34a4a91629f09f73a285f32dbd26106b033c654` | about 471 MB (459 MB weights) | `models/private/qwen2.5-0.5b-instruct-gptq-int4` | GPTQModel 4.2.5 compatibility-gated; Windows Torch kernel |
 
 The official quantized repository is derived from the same named instruction
 checkpoint and declares GPTQ INT4, group size 128, symmetric quantization, and
 `desc_act=false`. It is suitable for engineering integration validation, not a
 scientific quantization conclusion. The repository includes tokenizer files, but
 the runtime configuration should still point both models at
-`models/Qwen2.5-0.5B-Instruct` for one tokenizer/template source.
+`models/private/qwen2.5-0.5b-instruct` for one tokenizer/template source.
 
 Estimated storage is 1.47 GB for final snapshots. Reserve at least 3 GB while
 downloading because staging, incomplete blobs, and integrity checks can briefly
@@ -121,4 +125,3 @@ approved download.
 - [Qwen2.5-3B-Instruct files](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/tree/main)
 - [Qwen2.5-3B-Instruct-GPTQ-Int4 files](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GPTQ-Int4/tree/main)
 - [Current Transformers GPTQ backend guidance](https://huggingface.co/docs/transformers/main/en/quantization/gptq)
-

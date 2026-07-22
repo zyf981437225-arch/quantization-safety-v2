@@ -42,6 +42,7 @@ class ModelSettings(BaseModel):
     enabled: bool = True
     path: Path | None = None
     tokenizer_path: Path | None = None
+    revision: str | None = Field(default=None, pattern=r"^[0-9a-f]{40}$")
     precision: str
     dtype: str
     quantization_backend: str | None = None
