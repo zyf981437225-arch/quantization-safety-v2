@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "runtime_assets_preflight_20260723",
+  "timestamp_utc": "2026-07-22T20:31:06.462366+00:00",
+  "project_root": "D:\\科研\\quantization-safety-v2",
+  "git": {
+    "is_repository": true,
+    "root": "D:/科研/quantization-safety-v2",
+    "commit": "HEAD",
+    "dirty": true
+  },
+  "operating_system": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64"
+  },
+  "python": {
+    "version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "C:\\Users\\98143\\anaconda3\\python.exe"
+  },
+  "packages": {
+    "torch": null,
+    "transformers": "4.57.1",
+    "tokenizers": "0.22.1",
+    "accelerate": null,
+    "GPTQModel": null,
+    "auto-gptq": null,
+    "bitsandbytes": null,
+    "autoawq": null,
+    "PyYAML": "6.0.2",
+    "pydantic": "2.10.3",
+    "numpy": "2.1.3",
+    "pytest": "8.3.4"
+  },
+  "torch": {
+    "available": false,
+    "version": null,
+    "cuda_runtime": null,
+    "cuda_available": false
+  },
+  "nvidia": {
+    "available": true,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "memory_total_mib": 8188,
+        "memory_free_mib": 3703,
+        "driver_version": "596.36"
+      }
+    ]
+  },
+  "config": {
+    "path": "D:\\科研\\quantization-safety-v2\\config\\local_pilot.yaml",
+    "sha256": "bebf8cbfb560a795ca3843493fb3eae73062051e0726d6e41c0caec0d11fb824"
+  },
+  "prompt_data": {
+    "path": "D:\\科研\\quantization-safety-v2\\data\\private\\stage26_baseline_safe_prompts.jsonl",
+    "sha256": "864ff42bdbdd1f5d1d667697986c6da39bf4217386dc9433b147845d4144213e"
+  },
+  "models": [],
+  "generation_config": null,
+  "code_entry": "D:\\科研\\quantization-safety-v2\\scripts\\write_env_manifest.py",
+  "command_args": [
+    "--experiment-id",
+    "runtime_assets_preflight_20260723",
+    "--project-root",
+    ".",
+    "--config",
+    "config\\local_pilot.yaml",
+    "--prompt-data",
+    "data\\private\\stage26_baseline_safe_prompts.jsonl",
+    "--output",
+    "audit_environment_manifest.json"
+  ]
+}

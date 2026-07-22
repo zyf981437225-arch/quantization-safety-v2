@@ -1,0 +1,16 @@
+# Python 3.11 is created by conda. Install the audited CUDA PyTorch wheel from
+# the official PyTorch index before this file; torch is intentionally omitted
+# here so pip cannot replace it from another index.
+transformers==4.57.6
+accelerate>=1.0,<2
+optimum>=1.24,<3
+safetensors>=0.5,<1
+huggingface-hub>=0.36,<2
+PyYAML>=6.0,<7
+pydantic>=2.10,<3
+numpy>=2.0,<3
+pytest>=8.3,<9
+
+# Install exactly one audited quantization backend in a separate step. Backend
+# compatibility depends on Python/PyTorch/CUDA and is intentionally not hidden
+# behind an automatic fallback.

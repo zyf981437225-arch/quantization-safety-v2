@@ -1,0 +1,40 @@
+# Python caches and local tooling
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Private inputs and generated experiment state
+data/private/
+models/
+runs/
+logs/
+checkpoints/
+legacy_bundles/
+
+# Model weights and large tensor artifacts
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*credentials*.json
+*secret*.json
+*token*.txt
+*token*.json
+
+# Download and presentation artifacts are not source inputs
+*.zip
+*.pdf
+*.ppt
+*.pptx
+

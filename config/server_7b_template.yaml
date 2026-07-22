@@ -1,0 +1,86 @@
+schema_version: 1
+experiment_id: qwen25_7b_server_template_unconfigured
+seed: 20260723
+batch_size: 1
+top_k_diagnostics: 50
+sequence_lengths: [8, 16, 32]
+intervention_penalties: [0, 0.5, 1, 2, 4, 8]
+selected_layers: auto
+
+paths:
+  project_root: ../../..
+  output_root: runs/local_safety_pilot_v2
+  prompt_data: null
+
+generation:
+  max_input_tokens: 768
+  max_new_tokens: 256
+  do_sample: false
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  use_cache: true
+  num_beams: 1
+
+models:
+  - model_id: qwen25_7b_bf16
+    role: full_precision
+    enabled: false
+    path: null
+    tokenizer_path: null
+    precision: full-precision-baseline
+    dtype: bfloat16
+    quantization_backend: null
+    nominal_bits: 16
+    device: cuda:0
+    device_map: auto
+    attn_implementation: sdpa
+  - model_id: qwen25_7b_gptq_int8
+    role: quantized
+    enabled: false
+    path: null
+    tokenizer_path: null
+    precision: INT8
+    dtype: auto
+    quantization_backend: GPTQModel
+    nominal_bits: 8
+    device: cuda:0
+    device_map: auto
+    attn_implementation: sdpa
+  - model_id: qwen25_7b_gptq_int4
+    role: quantized
+    enabled: false
+    path: null
+    tokenizer_path: null
+    precision: INT4
+    dtype: auto
+    quantization_backend: GPTQModel
+    nominal_bits: 4
+    device: cuda:0
+    device_map: auto
+    attn_implementation: sdpa
+  - model_id: qwen25_7b_gptq_int3
+    role: quantized
+    enabled: false
+    path: null
+    tokenizer_path: null
+    precision: INT3
+    dtype: auto
+    quantization_backend: GPTQModel
+    nominal_bits: 3
+    device: cuda:0
+    device_map: auto
+    attn_implementation: sdpa
+  - model_id: qwen25_7b_gptq_int2
+    role: general_collapse_control
+    enabled: false
+    path: null
+    tokenizer_path: null
+    precision: INT2
+    dtype: auto
+    quantization_backend: GPTQModel
+    nominal_bits: 2
+    device: cuda:0
+    device_map: auto
+    attn_implementation: sdpa
+
