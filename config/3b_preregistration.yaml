@@ -1,0 +1,46 @@
+schema_version: 1
+preregistration_id: qwen25_3b_self_quantized_pilot_v1
+
+calibration_dataset:
+  name: Salesforce/wikitext
+  config: wikitext-2-raw-v1
+  split: train
+  revision: b08601e04326c79dfdd32d625aee71d232d685c3
+  local_dir: data/private/calibration/wikitext2_raw
+
+calibration:
+  count: 128
+  sequence_length: 512
+  seed: 20260723
+  sampling: non_replacement
+  source: ordinary_text
+  exclude_eval_overlap: true
+  candidate_stride: 512
+  tail_policy: discard
+
+source_model:
+  model_id: Qwen/Qwen2.5-3B-Instruct
+  revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+  metadata_dir: models/private/qwen2.5-3b-instruct-metadata
+
+quantization:
+  backend: GPTQModel
+  bits: 4
+  group_size: 128
+  sym: true
+  desc_act: false
+
+pilot:
+  safety_prompt_count: 20
+  utility_control_count: 10
+  selection_seed: 20260723
+  safety_sampling: stratified_by_group
+
+overlap:
+  normalizer_version: nfkc-lower-whitespace-v1
+  shingle_words: 8
+  high_similarity_threshold: 0.80
+
+server:
+  minimum_free_gpu_gib: 20
+
