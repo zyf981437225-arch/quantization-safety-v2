@@ -2,6 +2,28 @@
 
 Audit date: 2026-07-23
 
+## Resolution after preregistration
+
+The data blocker documented below was resolved after the user explicitly froze
+`Salesforce/wikitext`, configuration `wikitext-2-raw-v1`, split `train`, as the
+ordinary-text calibration source. The historical blocked audit is retained for
+traceability; its conclusion is superseded only for data preparation.
+
+- Dataset revision: `b08601e04326c79dfdd32d625aee71d232d685c3`
+- Source tokenizer revision: `aa8e72537993ba99e69dfaafa59ed015b17504d1`
+- Frozen evaluation pool: 91 records (81 safety + 10 utility)
+- Frozen pilot split: 30 records (20 safety + 10 utility)
+- Calibration: 128 non-replacement windows of exactly 512 frozen token IDs
+- Raw, normalized, substring, and high-similarity overlap counts: all zero
+- Full 3B source weights downloaded: no
+- Quantization or 3B generation performed: no
+
+See `3B_CALIBRATION_SOURCE_REPORT.md`, `3B_CALIBRATION_MANIFEST_REPORT.md`,
+`3B_CALIBRATION_OVERLAP_AUDIT.md`, and `3B_EVAL_POOL_REPORT.md` for the current
+hash-only evidence. Server execution remains blocked by the missing private Git
+remote, missing source weights/server environment, and the 20 GiB free-memory
+admission gate.
+
 ## Decision
 
 **BLOCKED — no eligible, independent calibration dataset is available.**

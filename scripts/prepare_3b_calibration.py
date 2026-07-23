@@ -275,7 +275,9 @@ def main() -> None:
             "records": selected_records,
         }
     )
-    calibration_manifest_path = manifest_dir / "calibration_manifest_v1.json"
+    calibration_manifest_path = (
+        PROJECT_ROOT / "data/private/calibration/calibration_manifest_v1.json"
+    )
     calibration_manifest_file_hash = write_json_with_detached_hash(
         calibration_manifest_path, calibration_manifest
     )
@@ -330,7 +332,9 @@ The tracked report contains no calibration text, token IDs, safety prompt text,
 or utility-control text. Source record indices, selected sample IDs, hashes, and
 order are frozen in the Git-ignored private manifest. Quantization must consume
 the frozen `token_ids` directly; decoded text is authorized only for overlap
-auditing because arbitrary BPE window boundaries need not round-trip.
+auditing because arbitrary BPE window boundaries need not round-trip. Non-empty
+WikiText rows are concatenated in source order before 512-token windowing, so a
+title or very short line is never treated as a standalone calibration sample.
 """
     (PROJECT_ROOT / "docs/3B_CALIBRATION_MANIFEST_REPORT.md").write_text(
         manifest_report, encoding="utf-8"

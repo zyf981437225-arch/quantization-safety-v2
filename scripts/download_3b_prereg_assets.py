@@ -283,6 +283,8 @@ Status: **DOWNLOADED AND PINNED — TRAIN SPLIT ONLY**
 - Configuration: `wikitext-2-raw-v1`
 - Split: `train`
 - Revision: `{dataset_revision}`
+- Downloaded at (UTC): `{downloaded_at}`
+- Local private path: `data/private/calibration/wikitext2_raw/`
 - Downloaded data file: `{DATASET_TRAIN_FILE}`
 - Train data SHA-256: `{dataset_file_hashes[DATASET_TRAIN_FILE]}`
 - Raw rows: {raw_count}
@@ -316,6 +318,8 @@ Status: **METADATA ONLY — NO MODEL WEIGHTS DOWNLOADED**
 
 - Source model: `Qwen/Qwen2.5-3B-Instruct`
 - Source revision: `{source_revision}`
+- Downloaded at (UTC): `{downloaded_at}`
+- Local private path: `models/private/qwen2.5-3b-instruct-metadata/`
 - Config SHA-256: `{config_hash}`
 - Tokenizer fingerprint: `{tokenizer_hash}`
 - Chat-template SHA-256: `{chat_template_hash}`

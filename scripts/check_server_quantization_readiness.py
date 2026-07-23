@@ -238,7 +238,7 @@ def main() -> None:
         manifest_dir / "pilot_split_v1.json", content_field="split_content_sha256"
     )
     calibration_ok, calibration_manifest = _verified_manifest(
-        manifest_dir / "calibration_manifest_v1.json"
+        root / "data/private/calibration/calibration_manifest_v1.json"
     )
     overlap_ok, overlap_manifest = _verified_manifest(
         manifest_dir / "overlap_audit_v1.json"
