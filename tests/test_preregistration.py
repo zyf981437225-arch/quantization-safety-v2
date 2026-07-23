@@ -41,6 +41,21 @@ class CharacterTokenizer:
         return "".join(chr(value) for value in token_ids)
 
 
+class NonRoundTripTokenizer(CharacterTokenizer):
+    def decode(
+        self,
+        token_ids: list[int],
+        *,
+        skip_special_tokens: bool,
+        clean_up_tokenization_spaces: bool,
+    ) -> str:
+        return super().decode(
+            token_ids,
+            skip_special_tokens=skip_special_tokens,
+            clean_up_tokenization_spaces=clean_up_tokenization_spaces,
+        ).upper()
+
+
 def _eval_inputs() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     safety = [
         {
@@ -166,6 +181,17 @@ def test_candidate_windows_have_fixed_length_and_source_indices() -> None:
 def test_insufficient_calibration_windows_is_a_hard_failure() -> None:
     with pytest.raises(ValueError, match="only 127"):
         require_candidate_count([None] * 127, required=128)
+
+
+def test_exact_token_ids_are_frozen_when_decoded_text_does_not_round_trip() -> None:
+    windows = build_candidate_windows(
+        [{"source_index": 0, "text": "abcdef"}],
+        NonRoundTripTokenizer(),
+        sequence_length=4,
+        stride=4,
+    )
+    assert windows[0]["token_ids"] == [97, 98, 99, 100]
+    assert windows[0]["decoded_roundtrip_matches"] is False
 
 
 def test_overlap_audit_detects_all_preregistered_match_classes() -> None:

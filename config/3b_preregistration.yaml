@@ -17,6 +17,8 @@ calibration:
   exclude_eval_overlap: true
   candidate_stride: 512
   tail_policy: discard
+  representation: pretokenized_input_ids
+  decoded_text_use: overlap_audit_only
 
 source_model:
   model_id: Qwen/Qwen2.5-3B-Instruct
@@ -43,4 +45,3 @@ overlap:
 
 server:
   minimum_free_gpu_gib: 20
-

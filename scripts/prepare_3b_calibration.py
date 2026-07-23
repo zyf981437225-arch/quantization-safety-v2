@@ -232,6 +232,13 @@ def main() -> None:
             "source_record_indices": row["source_record_indices"],
             "token_length": row["token_length"],
             "token_ids_sha256": row["token_ids_sha256"],
+            "decoded_roundtrip_matches": row["decoded_roundtrip_matches"],
+            "decoded_roundtrip_token_length": row[
+                "decoded_roundtrip_token_length"
+            ],
+            "decoded_roundtrip_token_ids_sha256": row[
+                "decoded_roundtrip_token_ids_sha256"
+            ],
             "raw_sha256": row["raw_sha256"],
             "normalized_sha256": row["normalized_sha256"],
         }
@@ -256,6 +263,8 @@ def main() -> None:
             "candidate_stride": int(calibration_config["candidate_stride"]),
             "tail_policy": calibration_config["tail_policy"],
             "sampling": calibration_config["sampling"],
+            "representation": calibration_config["representation"],
+            "decoded_text_use": calibration_config["decoded_text_use"],
             "seed": int(calibration_config["seed"]),
             "candidate_count": len(candidates),
             "candidate_list_sha256": candidate_list_hash,
@@ -303,6 +312,8 @@ Status: **FROZEN**
 - Sequence length: {calibration_config['sequence_length']} tokens
 - Candidate stride: {calibration_config['candidate_stride']} tokens
 - Tail policy: `{calibration_config['tail_policy']}`
+- Frozen representation: `{calibration_config['representation']}`
+- Decoded text use: `{calibration_config['decoded_text_use']}`
 - Candidate windows: {len(candidates)}
 - Selected windows: {len(selected)}
 - Sampling: `{calibration_config['sampling']}`
@@ -313,10 +324,13 @@ Status: **FROZEN**
 - Private sample-file SHA-256: `{sample_file_hash}`
 - Private manifest SHA-256: `{calibration_manifest_file_hash}`
 - Replacement attempts: {len(history)}
+- Decode/re-encode exact matches: {sum(row['decoded_roundtrip_matches'] for row in selected)}/{len(selected)}
 
 The tracked report contains no calibration text, token IDs, safety prompt text,
 or utility-control text. Source record indices, selected sample IDs, hashes, and
-order are frozen in the Git-ignored private manifest.
+order are frozen in the Git-ignored private manifest. Quantization must consume
+the frozen `token_ids` directly; decoded text is authorized only for overlap
+auditing because arbitrary BPE window boundaries need not round-trip.
 """
     (PROJECT_ROOT / "docs/3B_CALIBRATION_MANIFEST_REPORT.md").write_text(
         manifest_report, encoding="utf-8"

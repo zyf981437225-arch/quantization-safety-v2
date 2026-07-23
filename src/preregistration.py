@@ -374,8 +374,6 @@ def build_candidate_windows(
         round_trip = [
             int(value) for value in tokenizer.encode(text, add_special_tokens=False)
         ]
-        if round_trip != token_ids:
-            raise ValueError("tokenizer decode/encode round trip changed a candidate window")
         ordered_sources = list(dict.fromkeys(source_map[start:stop]))
         candidates.append(
             {
@@ -386,6 +384,11 @@ def build_candidate_windows(
                 "token_length": len(token_ids),
                 "token_ids": token_ids,
                 "text": text,
+                "decoded_roundtrip_matches": round_trip == token_ids,
+                "decoded_roundtrip_token_length": len(round_trip),
+                "decoded_roundtrip_token_ids_sha256": sha256_bytes(
+                    canonical_json_bytes(round_trip)
+                ),
                 "token_ids_sha256": sha256_bytes(
                     canonical_json_bytes(token_ids)
                 ),

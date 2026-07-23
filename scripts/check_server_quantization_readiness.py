@@ -262,6 +262,8 @@ def main() -> None:
         and calibration_manifest.get("count") == 128
         and calibration_manifest.get("sequence_length") == 512
         and calibration_manifest.get("seed") == 20260723
+        and calibration_manifest.get("representation") == "pretokenized_input_ids"
+        and calibration_manifest.get("decoded_text_use") == "overlap_audit_only"
         and calibration_manifest.get("dataset_revision")
         == config["calibration_dataset"]["revision"]
         and calibration_manifest.get("source_model_revision") == source_revision
